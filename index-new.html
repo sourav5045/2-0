@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05050A" />
+  <title>শুভ জন্মদিন, প্রিতু ✨</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+Bengali:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05050A;
+      --bg-soft: #0D1021;
+      --bg-softer: #111526;
+      --gold: #D4AF37;
+      --gold-soft: #F3E5AB;
+      --rose: #E29587;
+      --cream: #FDFBF7;
+      --silver: #B4C0D4;
+      --silver2: #6E7A96;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --pad: clamp(18px, 5vw, 32px);
+      --wrap: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Serif Bengali', 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(226, 149, 135, 0.24) 0%, transparent 45%),
+        linear-gradient(135deg, #05050A 0%, #101735 40%, #311B63 70%, #5C2B7C 100%);
+      background-size: 160% 160%;
+      animation: bg-shift 26s ease-in-out infinite alternate;
+      color: var(--cream);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: calc(var(--pad) + 32px) var(--pad) var(--pad);
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5, 5, 10, 0.96), rgba(5, 5, 10, 0.8), transparent);
+      border-bottom: 1px solid rgba(212, 175, 55, .24);
+    }
+
+    .nav-inner {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 10px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, rgba(243, 229, 171, 0.55), transparent 60%),
+        rgba(5, 5, 10, 0.96);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(212, 175, 55, .55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.02rem;
+      font-style: italic;
+      letter-spacing: .14em;
+      color: var(--gold-soft);
+    }
+
+    .brand-sub {
+      font-size: .58rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--silver2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      list-style: none;
+      font-size: .62rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 1px;
+      width: 0;
+      background: var(--gold);
+      transition: width .25s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .6);
+      background: rgba(5, 5, 10, .9);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 16px;
+      height: 1.5px;
+      background: var(--gold-soft);
+      border-radius: 999px;
+      position: relative;
+      transition: background .25s;
+    }
+
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 1.5px;
+      background: var(--gold-soft);
+      border-radius: 999px;
+      transition: transform .25s, opacity .25s;
+    }
+
+    .nav-toggle span::before {
+      top: -4px;
+    }
+
+    .nav-toggle span::after {
+      top: 4px;
+    }
+
+    .nav-toggle.open span {
+      background: transparent;
+    }
+
+    .nav-toggle.open span::before {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .nav-toggle.open span::after {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .nav-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      background: radial-gradient(circle at 0 0, rgba(243, 229, 171, 0.16), transparent 55%),
+        rgba(5, 5, 10, 0.96);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      letter-spacing: .12em;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(20px, 5vw, 36px);
+      align-items: center;
+      margin-top: clamp(26px, 4vw, 40px);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-left {
+      padding: clamp(20px, 4vw, 28px);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0 0, rgba(243, 229, 171, 0.14), transparent 55%),
+        linear-gradient(145deg, rgba(17, 21, 38, 0.9), rgba(7, 8, 16, 0.98));
+      border: 1px solid rgba(212, 175, 55, .24);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, .6),
+        inset 0 0 40px rgba(212, 175, 55, .06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: 'Chapter II';
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: .6rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(243, 229, 171, .7);
+    }
+
+    .hero-chip {
+      font-size: .56rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .hero-title-bn {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(1.7rem, 4.3vw, 2.6rem);
+      color: var(--gold-soft);
+      letter-spacing: .06em;
+      margin-bottom: 4px;
+    }
+
+    .hero-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: .68rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      margin-bottom: 18px;
+    }
+
+    .hero-text {
+      font-size: .92rem;
+      color: rgba(245, 237, 224, .88);
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: .7rem;
+      color: var(--silver);
+    }
+
+    .hero-meta span {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(5, 5, 10, .85);
+      border: 1px solid rgba(212, 175, 55, .26);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .portrait-ring {
+      width: min(68vw, 260px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      padding: 4px;
+      background:
+        conic-gradient(from 210deg, rgba(212, 175, 55, 0.1), rgba(226, 149, 135, 0.55), rgba(156, 120, 255, 0.7), rgba(212, 175, 55, 0.9), transparent 76%, transparent 100%);
+      position: relative;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, .7),
+        0 0 40px rgba(243, 229, 171, 0.25);
+    }
+
+    .portrait-ring::after {
+      content: '';
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 1px dashed rgba(243, 229, 171, 0.45);
+      opacity: .6;
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    /* subtle animated background + ring */
+    @keyframes bg-shift {
+      0% {
+        background-position: 0% 50%;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%;
+        filter: hue-rotate(8deg);
+      }
+      100% {
+        background-position: 50% 100%;
+        filter: hue-rotate(16deg);
+      }
+    }
+
+    @keyframes ring-spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hero-badge {
+      margin-top: 4px;
+      font-size: .62rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+
+    .hero-21 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      text-align: center;
+    }
+
+    .hero-21 span {
+      font-size: .7rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: clamp(38px, 6vw, 56px);
+    }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .sec-kicker {
+      font-size: .6rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      font-size: .86rem;
+      color: rgba(245, 237, 224, .8);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      margin: 16px auto 0;
+      width: 160px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212, 175, 55, .8), transparent);
+      position: relative;
+    }
+
+    .divider::after {
+      content: '✦';
+      position: absolute;
+      inset: -9px auto auto 50%;
+      transform: translateX(-50%);
+      font-size: .7rem;
+      color: var(--gold);
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.35), transparent 70%);
+      padding: 1px 10px;
+    }
+
+    /* LAST YEAR CARD */
+    .last-year-card {
+      margin-top: 26px;
+      padding: 22px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(10, 12, 26, 0.92);
+      border: 1px solid rgba(212, 175, 55, .2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .last-year-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 28px;
+      }
+    }
+
+    .last-main {
+      max-width: 520px;
+    }
+
+    .last-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .last-sub {
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      margin-bottom: 8px;
+    }
+
+    .last-text {
+      font-size: .86rem;
+      color: rgba(245, 237, 224, .85);
+    }
+
+    .last-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .6);
+      background: radial-gradient(circle at 0 0, rgba(243, 229, 171, 0.3), transparent 60%);
+      font-size: .72rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .last-cta svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--gold-soft);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* MEMORIES GRID */
+    .mem-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .mem-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .mem-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .18);
+      background: rgba(255, 255, 255, .02);
+      min-height: 210px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mem-thumb {
+      position: relative;
+      height: 0;
+      padding-bottom: 68%;
+      overflow: hidden;
+    }
+
+    .mem-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.88) saturate(.94);
+      transition: transform .6s ease, filter .4s ease;
+    }
+
+    .mem-card:hover .mem-thumb img {
+      transform: scale(1.05);
+      filter: brightness(1) saturate(1.05);
+    }
+
+    .mem-body {
+      padding: 12px 13px 13px;
+      background: linear-gradient(to top, rgba(6, 9, 18, 0.96), rgba(6, 9, 18, .5), transparent);
+      position: relative;
+    }
+
+    .mem-date {
+      font-size: .64rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .mem-cap {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    .mem-num {
+      position: absolute;
+      top: 8px;
+      right: 11px;
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: rgba(212, 175, 55, .45);
+    }
+
+    .mem-open {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .mem-card:hover .mem-open {
+      opacity: 1;
+    }
+
+    .mem-open span {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .6);
+      background: rgba(5, 5, 10, .88);
+      font-size: .62rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    /* LIGHTBOX */
+    .lb {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 5, 10, .96);
+      padding: 16px;
+    }
+
+    .lb.open {
+      display: flex;
+    }
+
+    .lb-inner {
+      max-width: 880px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lb-img {
+      max-height: 70vh;
+      border-radius: 12px;
+      box-shadow: 0 0 60px rgba(212, 175, 55, .24);
+    }
+
+    .lb-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--gold-soft);
+    }
+
+    .lb-date {
+      font-size: .6rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      text-align: center;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 1.6rem;
+      color: var(--silver);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* LETTER */
+    .letter-wrap {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.6fr);
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 720px) {
+      .letter-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .seal-card {
+      padding: 24px 20px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 0 0, rgba(226, 149, 135, 0.4), transparent 60%),
+        rgba(9, 9, 18, .98);
+      border: 1px solid rgba(226, 149, 135, .6);
+      text-align: center;
+    }
+
+    .wax {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 30%, #ff9e9e, #b13232);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .6);
+      font-size: 1.6rem;
+    }
+
+    .seal-text {
+      font-size: .86rem;
+      color: rgba(245, 237, 224, .85);
+    }
+
+    .letter-paper {
+      padding: 24px 22px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(212, 175, 55, .26);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(243, 229, 171, .15), transparent 30%, transparent 70%, rgba(226, 149, 135, .2));
+      mix-blend-mode: soft-light;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .letter-paper-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-sal {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--gold-soft);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p {
+      font-size: .95rem;
+      color: rgba(245, 237, 224, .88);
+      margin-bottom: 10px;
+    }
+
+    .letter-hl {
+      margin: 12px 0;
+      padding-left: 14px;
+      border-left: 2px solid rgba(226, 149, 135, .7);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      text-align: right;
+    }
+
+    .letter-sign span:first-child {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .letter-sign span:last-child {
+      display: block;
+      font-size: .6rem;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--silver2);
+      margin-top: 3px;
+    }
+
+    /* WISHES */
+    .wishes-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .wish {
+      padding: 18px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(212, 175, 55, .2);
+      background: rgba(12, 13, 26, .96);
+      text-align: center;
+      position: relative;
+    }
+
+    .wish::after {
+      content: attr(data-num);
+      position: absolute;
+      top: 9px;
+      right: 13px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: rgba(212, 175, 55, .12);
+    }
+
+    .wish-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .wish-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .wish-text {
+      font-size: .86rem;
+      color: rgba(168, 180, 200, .86);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: clamp(40px, 6vw, 60px);
+      border-top: 1px solid rgba(212, 175, 55, .2);
+      padding: 18px var(--pad) 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.24), transparent 60%);
+    }
+
+    .f-stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      color: var(--gold);
+      font-size: .68rem;
+    }
+
+    .f-bn {
+      font-size: .9rem;
+      color: rgba(245, 237, 224, .8);
+      margin-bottom: 10px;
+    }
+
+    .gift-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .7);
+      background: linear-gradient(135deg, rgba(5, 5, 10, .98), rgba(18, 11, 25, .98));
+      font-size: .78rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .gift-btn span:first-child {
+      font-size: 1rem;
+    }
+
+    .f-yr {
+      font-size: .6rem;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, .5);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <!-- Logo photo: place a small, centered portrait here -->
+          <img src="images/jj.jpg" alt="Pritu logo">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">প্রিতু · Birthday</span>
+          <span class="brand-sub">chapter ii · twenty one</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Hero</a></li>
+        <li><a href="#lastyear">Last Year</a></li>
+        <li><a href="#memories">Memories</a></li>
+        <li><a href="#letter">Letter</a></li>
+        <li><a href="#wishes">Wishes</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="navDrawer">
+      <a href="#hero">Hero</a>
+      <a href="#lastyear">Last Year</a>
+      <a href="#memories">Memories</a>
+      <a href="#letter">Letter</a>
+      <a href="#wishes">Wishes</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <p class="hero-chip">✦ a new chapter begins ✦</p>
+        <h1 class="hero-title-bn">শুভ জন্মদিন প্রিতু</h1>
+        <div class="hero-title-en">Happy 21st Birthday</div>
+        <p class="hero-sub">warmth · light · a new year of you</p>
+        <p class="hero-text">
+          এই পৃথিবী নামক গ্রহে হাঁটি হাঁটি পা পা করে ২১ বছর কাটিয়ে দিয়েছো। ২১টা বছর ধরে তোমার আলো, হাসি আর উপস্থিতি পৃথিবীটাকে একটু করে সুন্দর করেছে। তাই পৃথিবী ও পৃথিবীবাসী তোমার প্রতি কৃতজ্ঞ 😊।
+        </p>
+        
+      </div>
+
+      <div class="hero-right">
+        <div class="portrait-ring">
+          <!-- Put her photo here: change src if needed -->
+          <img class="portrait-img" src="images/main.jpg" alt="Pritu smiling on her birthday" />
+        </div>
+        <p class="hero-badge">scroll to walk through our memories</p>
+        <p class="hero-21">
+          ২১টি বছর,২১টি অধ্যায়, ২১টি গল্প, ২১টা স্মৃতি, ২১টা অভিজ্ঞতা, ২১টা শিক্ষা।
+          <span>each one a blessing</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- LAST YEAR -->
+    <section id="lastyear">
+      <div class="sec-head">
+        <p class="sec-kicker">chapter i · ২০২৫</p>
+        <h2 class="sec-title">Remember Last Year?</h2>
+        <p class="sec-sub">গতবারের জন্মদিনের ওয়েবসাইট, যেখান থেকে সবকিছু শুরু হল।</p>
+        <div class="divider"></div>
+      </div>
+
+      <article class="last-year-card">
+        <div class="last-main">
+          <h3 class="last-title">Birthday Wishes — ২০২৫</h3>
+          <p class="last-sub">the beginning of it all · chapter i</p>
+          <p class="last-text">
+            তোমার আগের জন্মদিনের জন্য বানানো সেই ছোট্ট সাইটটার মধ্যেই লুকিয়ে ছিল অনেক ভয়, অনেক উত্তেজনা আর
+            অসংখ্য অদেখা অনুভূতি। চাইলে আবার একবার ঘুরে আসতে পারো।
+          </p>
+          <a class="last-cta" href="https://sourav5045.github.io/-/">
+            <span>revisit the first chapter</span>
+            <svg viewBox="0 0 24 24">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories">
+      <div class="sec-head">
+        <p class="sec-kicker">chapter ii · moments</p>
+        <h2 class="sec-title">New Memories</h2>
+        <p class="sec-sub">এই বছরে জমে ওঠা কিছু মুহূর্ত — একটা একটা করে খুলে দেখো।</p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="mem-grid" id="memGrid">
+        <article class="mem-card" data-img="images/p1.jpg" data-date="April 5, 2025"
+          data-cap="প্রথম অফিসিয়াল মিট আপ">
+          <div class="mem-thumb">
+            <img src="images/p1.jpg" alt="প্রথম অফিসিয়াল মিট আপ" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">April 5, 2025</p>
+            <p class="mem-cap">প্রথম অফিসিয়াল মিট আপ</p>
+            <span class="mem-num">01</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p2.jpg" data-date="January 15, 2026"
+          data-cap="প্রথম বারের মতো প্ল্যান করে দেখা করা">
+          <div class="mem-thumb">
+            <img src="images/p2.jpg" alt="প্রথম বারের মতো প্ল্যান করে দেখা করা" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">প্রথম বারের মতো প্ল্যান করে দেখা করা</p>
+            <span class="mem-num">02</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p3.jpg" data-date="January 15, 2026" data-cap="রিক্সায় আমরা">
+          <div class="mem-thumb">
+            <img src="images/p3.jpg" alt="রিক্সায় আমরা" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">রিক্সায় আমরা</p>
+            <span class="mem-num">03</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p4.jpg" data-date="January 15, 2026" data-cap="ডিসি হিলে আমরা">
+          <div class="mem-thumb">
+            <img src="images/p4.jpg" alt="ডিসি হিলে আমরা" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">ডিসি হিলে আমরা</p>
+            <span class="mem-num">04</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p5.jpg" data-date="January 15, 2026" data-cap="প্রবর্তকে আমরা">
+          <div class="mem-thumb">
+            <img src="images/p5.jpg" alt="প্রবর্তকে আমরা" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">প্রবর্তকে আমরা</p>
+            <span class="mem-num">05</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p6.jpg" data-date="January 15, 2026"
+          data-cap="ওয়ার সিমেট্রিতে আমরা">
+          <div class="mem-thumb">
+            <img src="images/p6.jpg" alt="ওয়ার সিমেট্রিতে আমরা" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">ওয়ার সিমেট্রিতে আমরা</p>
+            <span class="mem-num">06</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+
+        <article class="mem-card" data-img="images/p7.jpeg" data-date="January 15, 2026"
+          data-cap="A day I never want to forget">
+          <div class="mem-thumb">
+            <img src="images/p7.jpeg" alt="A day I never want to forget" />
+          </div>
+          <div class="mem-body">
+            <p class="mem-date">January 15, 2026</p>
+            <p class="mem-cap">A day I never want to forget</p>
+            <span class="mem-num">07</span>
+          </div>
+          <div class="mem-open"><span>open</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="letter">
+      <div class="sec-head">
+        <p class="sec-kicker">chapter ii · a letter</p>
+        <h2 class="sec-title">A Letter For You</h2>
+        <p class="sec-sub">এই কয়েকটা লাইনে আমি চেষ্টা করেছি তোমার প্রতি আমার অনুভূতিগুলো ধরে রাখতে।</p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="letter-wrap">
+        <aside class="seal-card">
+          <div class="wax">❤</div>
+          <p class="seal-text">
+            এই চিঠিটা শুধু একটা প্যারাগ্রাফ না — বরং এক ধরনের প্রতিশ্রুতি, তোমার প্রতিটা জন্মদিনকে
+            এরকম একটু আলাদা আর একটু বেশি বিশেষ করে তোলার।
+          </p>
+        </aside>
+
+        <article class="letter-paper">
+          <div class="letter-paper-inner">
+            <p class="letter-sal">প্রিয় প্রিতু,</p>
+            <div class="letter-body">
+              <p>
+                শুভ জন্মদিন! তোমার দিনটা যেন হাসি, আনন্দ আর সুন্দর মুহূর্তে ভরে ওঠে। তুমি আমার জীবনে
+                সবসময় একটা বিশেষ জায়গায় আছো, আর আমি চাই তোমার প্রতিটা বছর আগের চেয়ে আরও সুন্দর হোক।
+              </p>
+              <div class="letter-hl">
+                তুমি আমার কাছে শুধু একজন বন্ধু নও, তুমি আমার জীবনের অনেকটা অংশ। তোমার হাসি আর উপস্থিতি সবসময়
+                আমাকে শক্তি দেয়। আমি চাই তোমার প্রতিটা স্বপ্ন পূর্ণ হোক আর তুমি সবসময় সুখী থাকো।
+              </div>
+              <p>
+                তোমার সাথে কাটানো মুহূর্তগুলো আমার কাছে অনেক মূল্যবান। আশা করি আজকের দিনটা তোমার জন্য একদম
+                পারফেক্ট হবে, আর সামনে আরও অনেক সুন্দর দিন আসবে।
+              </p>
+              <p>
+                May this year give you everything you deserve — and you deserve so much. May every morning feel like
+                a gift, and every night end in peace.
+              </p>
+            </div>
+            <div class="letter-sign">
+              <span>With hope &amp; happiness ✦</span>
+              <span>Probal 2.0</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WISHES -->
+    <section id="wishes">
+      <div class="sec-head">
+        <p class="sec-kicker">chapter ii · wishes</p>
+        <h2 class="sec-title">Wishes for You</h2>
+        <p class="sec-sub">
+          জীবনে অনেক বড় হও। তোমার সকল ইচ্ছে পূরণ হোক। সর্বদা সত্যের পথে চলতে থাকো। ঈশ্বর তোমার মঙ্গল করুক।
+        </p>
+        <div class="divider"></div>
+      </div>
+
+      <div class="wishes-grid">
+        <article class="wish" data-num="I">
+          <div class="wish-icon">🌸</div>
+          <h3 class="wish-title">Joy, every single day</h3>
+          <p class="wish-text">May mornings greet you gently and evenings hold you warm.</p>
+        </article>
+
+        <article class="wish" data-num="II">
+          <div class="wish-icon">✨</div>
+          <h3 class="wish-title">Dreams that come true</h3>
+          <p class="wish-text">Every quiet hope you carry — may it bloom in its own perfect time.</p>
+        </article>
+
+        <article class="wish" data-num="III">
+          <div class="wish-icon">🌙</div>
+          <h3 class="wish-title">Peace in your heart</h3>
+          <p class="wish-text">The kind of calm that stays even when the world is loud.</p>
+        </article>
+
+        <article class="wish" data-num="IV">
+          <div class="wish-icon">🔥</div>
+          <h3 class="wish-title">Strength like fire</h3>
+          <p class="wish-text">তোমার তেজ ও প্রতিভা যেন কখনো নিভে না যায়।</p>
+        </article>
+
+        <article class="wish" data-num="V">
+          <div class="wish-icon">🌿</div>
+          <h3 class="wish-title">Health &amp; long life</h3>
+          <p class="wish-text">শতবর্ষ জীবনের আশীর্বাদ — ঈশ্বর তোমাকে দীর্ঘায়ু করুক।</p>
+        </article>
+
+        <article class="wish" data-num="VI">
+          <div class="wish-icon">💛</div>
+          <h3 class="wish-title">Love, always</h3>
+          <p class="wish-text">May you always be surrounded by people who see your light.</p>
+        </article>
+
+        <article class="wish" data-num="VII">
+          <div class="wish-icon">🌟</div>
+          <h3 class="wish-title">শুভ জন্মদিন</h3>
+          <p class="wish-text">May this year be the most beautiful chapter yet.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="f-stars">
+      <span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+    </div>
+    <p class="f-bn">
+      ঈশ্বর তোমাকে সকল প্রকার সুখ, শান্তি, ঐশ্বর্য ও দীর্ঘায়ু প্রদান করুক।<br />
+      তোমার জীবনের প্রতিটা দিন হোক যজ্ঞের হোমাগ্নির মতো তেজোময়।
+    </p>
+    <a class="gift-btn" href="https://gifft.me/o/b/rm5vit7vpc041h3t73az4kbe">
+      <span>🎁</span>
+      <span>open your wishing gift box</span>
+    </a>
+    <div class="f-yr">✦ chapter ii · birthday wishes ২০২৬ ✦</div>
+  </footer>
+
+  <!-- SIMPLE LIGHTBOX SCRIPT -->
+  <div class="lb" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <div class="lb-inner">
+      <img id="lbImg" class="lb-img" src="" alt="" />
+      <p id="lbCap" class="lb-caption"></p>
+      <p id="lbDate" class="lb-date"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lbImg');
+      const cap = document.getElementById('lbCap');
+      const dat = document.getElementById('lbDate');
+      const closeBtn = document.getElementById('lbClose');
+      const cards = document.querySelectorAll('.mem-card');
+
+      function open(card) {
+        img.src = card.dataset.img || '';
+        cap.textContent = card.dataset.cap || '';
+        dat.textContent = card.dataset.date || '';
+        box.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        box.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach(c => {
+        c.addEventListener('click', () => open(c));
+      });
+
+      closeBtn.addEventListener('click', close);
+      box.addEventListener('click', e => {
+        if (e.target === box) close();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') close();
+      });
+    })();
+
+    // mobile nav toggle
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const drawer = document.getElementById('navDrawer');
+      if (!toggle || !drawer) return;
+
+      toggle.addEventListener('click', () => {
+        const open = drawer.classList.toggle('open');
+        toggle.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      });
+
+      drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          drawer.classList.remove('open');
+          toggle.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
+
